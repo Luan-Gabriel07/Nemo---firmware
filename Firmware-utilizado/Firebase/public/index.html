@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c141e">
+<title>Aquário • Painel remoto</title>
+<link rel="stylesheet" href="/estilo.css?v=11">
+<body>
+<a class="saltar" href="#principal">Ir para as leituras</a>
+<nav class="largura" aria-label="Navegação do painel">
+    <a class="marca" href="/painel"><span class="marca-sinal" aria-hidden="true"></span>Nemo</a>
+    <a class="atalho" href="#historico">Histórico</a>
+    <a class="atalho" href="#acesso">Configurações</a>
+    <button type="button" class="secundario" id="sair" hidden>Sair</button>
+</nav>
+<main id="principal" class="largura" tabindex="-1">
+  <header class="hero">
+    <div>
+      <h1 id="titulo">Aquário</h1>
+      <p id="especie">Monitoramento da água</p>
+    </div>
+    <div class="status">
+      <p id="conexao" role="status">Conectando ao painel…</p>
+      <p id="horarioLeitura"></p>
+    </div>
+  </header>
+  <div id="painel">
+    <p><a id="tentarNovamente" href="/painel" hidden>Recarregar painel</a></p>
+    <p class="aviso" id="alertas" role="status" hidden></p>
+    <div class="visao">
+    <div class="medidas painel-medidas" role="group" aria-label="Leituras da água">
+      <section class="bloco">
+        <h2>pH da água</h2>
+        <p class="leitura" id="ph">—</p>
+        <p class="nota" id="modoPh"></p>
+      </section>
+      <section class="bloco">
+        <h2>Temperatura</h2>
+        <p class="leitura" id="temp">—</p>
+        <p class="nota" id="estadoTemperatura"></p>
+      </section>
+    </div>
+    <section id="controle" class="bloco circulacao" aria-labelledby="tituloCirculacao">
+      <div>
+        <h2 id="tituloCirculacao">Circulação de água</h2>
+        <p id="rele">Aguardando o ESP32.</p>
+        <p id="estadoCiclo" class="nota"></p>
+      </div>
+      <div class="acoes">
+        <button type="button" id="chaveCirculacao" class="chave" role="switch" aria-label="Circulação de água" aria-describedby="rele" aria-checked="false" data-disponivel="false" disabled>
+          <span id="rotuloChave" aria-hidden="true">Aguardando</span><span class="trilho" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p id="retorno" class="nota" role="status"></p>
+    </section>
+    </div>
+    <section id="historico" class="bloco historico" aria-labelledby="tituloHistorico">
+      <div class="linha">
+        <h2 id="tituloHistorico">Histórico da água</h2>
+        <label>Período
+          <select id="periodo"><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 dias</option></select>
+        </label>
+      </div>
+      <p class="nota" id="historicoInfo" role="status">Aguardando registros.</p>
+      <div class="medidas graficos">
+        <figure><figcaption>pH</figcaption><div class="area-grafico">
+          <canvas id="graficoPh" aria-label="Gráfico de pH" role="img" hidden></canvas>
+          <p id="graficoPhEstado" class="grafico-vazio nota">Carregando amostras…</p>
+        </div></figure>
+        <figure><figcaption>Temperatura <span>°C</span></figcaption><div class="area-grafico">
+          <canvas id="graficoTemp" aria-label="Gráfico de temperatura em graus Celsius" role="img" hidden></canvas>
+          <p id="graficoTempEstado" class="grafico-vazio nota">Carregando amostras…</p>
+        </div></figure>
+      </div>
+      <details>
+        <summary>Ver as últimas 20 amostras do período</summary>
+        <div class="rolagem">
+          <table aria-label="Últimas amostras de pH e temperatura"><thead><tr><th scope="col">Horário</th><th scope="col">pH</th><th scope="col">Temperatura</th></tr></thead>
+          <tbody id="amostras"></tbody></table>
+        </div>
+      </details>
+    </section>
+    <div id="acesso">
+    <section id="login" class="bloco" aria-labelledby="tituloLogin">
+      <h2 id="tituloLogin">Editar perfil do aquário</h2>
+      <form id="loginForm" class="campos">
+        <label>Usuário <input name="usuario" autocomplete="username" required></label>
+        <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+        <div class="acoes">
+          <button type="submit" id="entrar" disabled>Entrar</button>
+          <button type="button" id="google" class="secundario" disabled>Entrar com Google</button>
+        </div>
+      </form>
+      <p id="loginInfo" role="status">Carregando acesso ao perfil…</p>
+      <p id="acessoInfo" role="status" hidden></p>
+    </section>
+    <section id="editor" class="bloco" aria-labelledby="tituloEditor" hidden>
+      <h2 id="tituloEditor">Perfil do aquário</h2>
+      <form id="perfilForm" class="campos">
+        <label>Nome do aquário <input name="nome" maxlength="96"></label>
+        <label>Espécie <input name="especie" maxlength="96"></label>
+        <fieldset><legend>Faixa de alerta do pH</legend>
+          <label>Mínimo <input name="phMin" type="number" min="0" max="14" step=".01"></label>
+          <label>Máximo <input name="phMax" type="number" min="0" max="14" step=".01"></label>
+        </fieldset>
+        <fieldset><legend>Faixa de alerta da temperatura em °C</legend>
+          <label>Mínima <input name="tempMin" type="number" min="-55" max="125" step=".0001"></label>
+          <label>Máxima <input name="tempMax" type="number" min="-55" max="125" step=".0001"></label>
+        </fieldset>
+        <p class="nota largura-form">Para desativar uma faixa, deixe os dois limites em branco.</p>
+        <fieldset id="cicloCampos" hidden>
+          <legend>Ciclos de circulação</legend>
+          <label class="opcao-ciclo"><input name="cicloAtivo" type="checkbox"> Ativar ciclos automáticos</label>
+          <label>Intervalo entre partidas (min)<input name="cicloIntervalo" type="number" min="2" max="1440" step="1" value="30"></label>
+          <label>Tempo ligado (min)<input name="cicloDuracao" type="number" min="1" max="1439" step="1" value="5"></label>
+          <p class="nota opcao-ciclo">O primeiro acionamento ocorre após o intervalo. A duração deve ser menor que o intervalo.</p>
+        </fieldset>
+        <button type="submit" id="salvarPerfil">Salvar perfil</button>
+      </form>
+      <p id="perfilInfo" role="status"></p>
+    </section>
+    </div>
+    <p id="configLocal" class="nota rodape" hidden>Para configurar espécies, faixas e calibração, conecte-se à rede Aquario e abra <a href="http://192.168.4.1/">192.168.4.1</a>.</p>
+  </div>
+</main>
+<script>
+  setTimeout(function () {
+    if (document.documentElement.hasAttribute('data-painel-iniciado')) return;
+    document.getElementById('conexao').textContent = 'O painel não carregou. Confira se o celular está conectado à internet.';
+    document.getElementById('loginInfo').textContent = 'Login indisponível no momento.';
+    document.getElementById('tentarNovamente').hidden = false;
+  }, 12000);
+</script>
+<script type="module" src="/painel.js?v=11"></script>
+</body>
+</html>

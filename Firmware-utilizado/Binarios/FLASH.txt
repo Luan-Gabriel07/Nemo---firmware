@@ -1,0 +1,13 @@
+ESP32 Dev Module (ESP32 clássico), flash 4 MB, modo DIO, frequência 80 MHz
+
+Gravação segmentada
+0x1000   Bootloader.bin
+0x8000   Particoes.bin
+0xe000   boot_app0.bin
+0x10000  Aplicacao.bin
+
+Imagem completa para placa nova
+0x0000   Imagem-completa.bin
+
+Use o Arduino IDE para atualizar a placa atual com a opção de apagar a flash desativada.
+A imagem completa cobre a flash e pode apagar Wi-Fi, calibração e perfil.

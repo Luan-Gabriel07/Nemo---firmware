@@ -1,0 +1,251 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "aquario": {
+      "estado": {
+        ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'procurandonemounifan@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (auth.uid == 'jLVFc1ouNmMBEX3YevEwUZxXr053' && auth.token.firebase.sign_in_provider == 'password'))",
+        ".write": "(auth != null && auth.uid == 'ahPt0z5X8aPM50wHA2q4D5Z3u8m1' && auth.token.firebase.sign_in_provider == 'password') && newData.exists()",
+        ".validate": "newData.hasChildren(['modoPh','alertaPh','alertaTemp','circulacao','atualizadoEm'])",
+        "atualizadoEm": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+        },
+        "circulacao": {
+          ".validate": "newData.isBoolean()"
+        },
+        "modoPh": {
+          ".validate": "newData.isString() && (newData.val() == 'referencia' || newData.val() == 'estimado' || newData.val() == 'calibrado')"
+        },
+        "alertaPh": {
+          ".validate": "newData.isString() && (newData.val() == 'sem-faixa' || newData.val() == 'aguardando' || newData.val() == 'baixo' || newData.val() == 'alto' || newData.val() == 'dentro')"
+        },
+        "alertaTemp": {
+          ".validate": "newData.isString() && (newData.val() == 'sem-faixa' || newData.val() == 'aguardando' || newData.val() == 'baixo' || newData.val() == 'alto' || newData.val() == 'dentro')"
+        },
+        "ph": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "temp": {
+          ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+        },
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length <= 96"
+        },
+        "especie": {
+          ".validate": "newData.isString() && newData.val().length <= 96"
+        },
+        "phMin": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "phMax": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "tempMin": {
+          ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+        },
+        "tempMax": {
+          ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+        },
+        "ultimoComando": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+        },
+        "perfilAplicado": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+        },
+        "cicloIntervalo": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1440"
+        },
+        "cicloDuracao": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1439"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      },
+      "historico": {
+        ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'procurandonemounifan@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (auth.uid == 'jLVFc1ouNmMBEX3YevEwUZxXr053' && auth.token.firebase.sign_in_provider == 'password'))",
+        ".indexOn": [
+          "atualizadoEm"
+        ],
+        "$slot": {
+          ".write": "((auth != null && auth.uid == 'ahPt0z5X8aPM50wHA2q4D5Z3u8m1' && auth.token.firebase.sign_in_provider == 'password') && $slot.matches(/^(0|[1-9][0-9]{0,2}|1[0-9]{3}|200[0-9]|201[0-5])$/)) && newData.exists()",
+          ".validate": "newData.hasChildren(['modoPh','alertaPh','alertaTemp','circulacao','atualizadoEm'])",
+          "atualizadoEm": {
+            ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+          },
+          "circulacao": {
+            ".validate": "newData.isBoolean()"
+          },
+          "modoPh": {
+            ".validate": "newData.isString() && (newData.val() == 'referencia' || newData.val() == 'estimado' || newData.val() == 'calibrado')"
+          },
+          "alertaPh": {
+            ".validate": "newData.isString() && (newData.val() == 'sem-faixa' || newData.val() == 'aguardando' || newData.val() == 'baixo' || newData.val() == 'alto' || newData.val() == 'dentro')"
+          },
+          "alertaTemp": {
+            ".validate": "newData.isString() && (newData.val() == 'sem-faixa' || newData.val() == 'aguardando' || newData.val() == 'baixo' || newData.val() == 'alto' || newData.val() == 'dentro')"
+          },
+          "ph": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+          },
+          "temp": {
+            ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+          },
+          "nome": {
+            ".validate": "newData.isString() && newData.val().length <= 96"
+          },
+          "especie": {
+            ".validate": "newData.isString() && newData.val().length <= 96"
+          },
+          "phMin": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+          },
+          "phMax": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+          },
+          "tempMin": {
+            ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+          },
+          "tempMax": {
+            ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+          },
+          "ultimoComando": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+          },
+          "perfilAplicado": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+          },
+          "cicloIntervalo": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1440"
+          },
+          "cicloDuracao": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1439"
+          },
+          "$outro": {
+            ".validate": false
+          }
+        }
+      },
+      "publico": {
+        "estado": {
+          ".read": true,
+          ".write": "(auth != null && auth.uid == 'ahPt0z5X8aPM50wHA2q4D5Z3u8m1' && auth.token.firebase.sign_in_provider == 'password') && newData.exists()",
+          ".validate": "newData.hasChildren(['modoPh','atualizadoEm'])",
+          "atualizadoEm": {
+            ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+          },
+          "modoPh": {
+            ".validate": "newData.isString() && (newData.val() == 'referencia' || newData.val() == 'estimado' || newData.val() == 'calibrado')"
+          },
+          "ph": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+          },
+          "temp": {
+            ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+          },
+          "cicloIntervalo": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1440"
+          },
+          "cicloDuracao": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1439"
+          },
+          "$outro": {
+            ".validate": false
+          },
+          "circulacao": {
+            ".validate": "newData.isBoolean()"
+          },
+          "ultimoComando": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+          }
+        },
+        "historico": {
+          ".read": true,
+          ".indexOn": [
+            "atualizadoEm"
+          ],
+          "$slot": {
+            ".write": "((auth != null && auth.uid == 'ahPt0z5X8aPM50wHA2q4D5Z3u8m1' && auth.token.firebase.sign_in_provider == 'password') && $slot.matches(/^(0|[1-9][0-9]{0,2}|1[0-9]{3}|200[0-9]|201[0-5])$/)) && newData.exists()",
+            ".validate": "newData.hasChildren(['modoPh','atualizadoEm'])",
+            "atualizadoEm": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+            },
+            "modoPh": {
+              ".validate": "newData.isString() && (newData.val() == 'referencia' || newData.val() == 'estimado' || newData.val() == 'calibrado')"
+            },
+            "ph": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+            },
+            "temp": {
+              ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+            },
+            "cicloIntervalo": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1440"
+            },
+            "cicloDuracao": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1439"
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "comando": {
+        ".read": true,
+        ".write": "(root.child('aquario/publico/estado').child('circulacao').isBoolean() && (!root.child('aquario/publico/estado').hasChild('cicloIntervalo') || root.child('aquario/publico/estado').child('cicloIntervalo').val() == 0) && root.child('aquario/publico/estado').child('atualizadoEm').val() >= now - 20000 && newData.child('ligar').val() != root.child('aquario/publico/estado').child('circulacao').val() && (!data.exists() || (newData.child('criadoEm').val() > data.child('criadoEm').val() && (data.child('criadoEm').val() <= now - 60000 || root.child('aquario/publico/estado').child('ultimoComando').val() == data.child('id').val())))) && newData.exists()",
+        ".validate": "newData.hasChildren(['id','ligar','criadoEm'])",
+        "id": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+        },
+        "ligar": {
+          ".validate": "newData.isBoolean()"
+        },
+        "criadoEm": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      },
+      "configuracao": {
+        ".read": "(auth != null && auth.uid == 'ahPt0z5X8aPM50wHA2q4D5Z3u8m1' && auth.token.firebase.sign_in_provider == 'password') || (auth != null && ((auth.token.email_verified == true && auth.token.email == 'procurandonemounifan@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (auth.uid == 'jLVFc1ouNmMBEX3YevEwUZxXr053' && auth.token.firebase.sign_in_provider == 'password')))",
+        ".write": "((auth != null && ((auth.token.email_verified == true && auth.token.email == 'procurandonemounifan@gmail.com' && auth.token.firebase.sign_in_provider == 'google.com') || (auth.uid == 'jLVFc1ouNmMBEX3YevEwUZxXr053' && auth.token.firebase.sign_in_provider == 'password'))) && (!data.exists() || newData.child('criadoEm').val() > data.child('criadoEm').val())) && newData.exists()",
+        ".validate": "newData.hasChildren(['id','criadoEm','nome','especie']) && ((!newData.hasChild('phMin') && !newData.hasChild('phMax')) || (newData.hasChildren(['phMin','phMax']) && newData.child('phMin').val() < newData.child('phMax').val())) && ((!newData.hasChild('tempMin') && !newData.hasChild('tempMax')) || (newData.hasChildren(['tempMin','tempMax']) && newData.child('tempMin').val() < newData.child('tempMax').val())) && ((!newData.hasChild('cicloIntervalo') && !newData.hasChild('cicloDuracao')) || (newData.hasChildren(['cicloIntervalo','cicloDuracao']) && ((newData.child('cicloIntervalo').val() == 0 && newData.child('cicloDuracao').val() == 0) || (newData.child('cicloIntervalo').val() >= 2 && newData.child('cicloDuracao').val() >= 1 && newData.child('cicloDuracao').val() < newData.child('cicloIntervalo').val()))))",
+        "id": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)"
+        },
+        "criadoEm": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 30000 && newData.val() <= now + 3000"
+        },
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length <= 96"
+        },
+        "especie": {
+          ".validate": "newData.isString() && newData.val().length <= 96"
+        },
+        "phMin": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "phMax": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14"
+        },
+        "tempMin": {
+          ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+        },
+        "tempMax": {
+          ".validate": "newData.isNumber() && newData.val() >= -55 && newData.val() <= 125"
+        },
+        "cicloIntervalo": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1440"
+        },
+        "cicloDuracao": {
+          ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 1439"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
